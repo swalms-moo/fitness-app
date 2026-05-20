@@ -19,8 +19,21 @@
 
   <main>
     <section class="filters">
-      <h2 class="filters-label">Filter by target area</h2>
-      <div class="filter-chips" id="filterChips"></div>
+      <div class="filters-bar">
+        <div class="filter-group">
+          <h2 class="filters-label">Target area</h2>
+          <div class="filter-chips" id="filterChips"></div>
+        </div>
+        <div class="filter-group">
+          <h2 class="filters-label">Difficulty</h2>
+          <select class="difficulty-select" id="difficultySelect">
+            <option value="all">All levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+      </div>
     </section>
 
     <section class="results">

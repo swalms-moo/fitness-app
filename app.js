@@ -1,4 +1,5 @@
-let activeFilter = "all";
+let activeArea = "all";
+let activeDifficulty = "all";
 
 function difficultyBadge(level) {
   const map = {
@@ -59,8 +60,11 @@ function renderCard(cls) {
 }
 
 function getFiltered() {
-  if (activeFilter === "all") return CLASSES;
-  return CLASSES.filter(c => c.areas.includes(activeFilter));
+  return CLASSES.filter(c => {
+    const areaMatch = activeArea === "all" || c.areas.includes(activeArea);
+    const diffMatch = activeDifficulty === "all" || c.difficulty === activeDifficulty;
+    return areaMatch && diffMatch;
+  });
 }
 
 function render() {
@@ -71,13 +75,13 @@ function render() {
   count.textContent = `${filtered.length} class${filtered.length !== 1 ? "es" : ""} found`;
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty">No classes found for this area. Check back soon!</div>`;
+    grid.innerHTML = `<div class="empty">No classes match these filters. Try adjusting your selection.</div>`;
     return;
   }
 
   grid.innerHTML = filtered.map(renderCard).join("");
 
-  grid.querySelectorAll(".enroll-btn:not([disabled])").forEach((btn, i) => {
+  grid.querySelectorAll(".enroll-btn:not([disabled])").forEach(btn => {
     btn.addEventListener("click", () => {
       btn.textContent = "Enrolled ✓";
       btn.classList.add("enrolled");
@@ -90,7 +94,7 @@ function renderFilters() {
   const container = document.getElementById("filterChips");
   container.innerHTML = AREAS.map(area => `
     <button
-      class="chip ${area.id === activeFilter ? "chip-active" : ""}"
+      class="chip ${area.id === activeArea ? "chip-active" : ""}"
       data-area="${area.id}"
     >
       ${area.icon} ${area.label}
@@ -99,12 +103,17 @@ function renderFilters() {
 
   container.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.area;
+      activeArea = btn.dataset.area;
       renderFilters();
       render();
     });
   });
 }
+
+document.getElementById("difficultySelect").addEventListener("change", e => {
+  activeDifficulty = e.target.value;
+  render();
+});
 
 renderFilters();
 render();

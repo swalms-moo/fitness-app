@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitClass — Fitness Class Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">💪</span>
+        <span>FitClass</span>
+      </div>
+      <p class="tagline">Find the perfect class for every part of your body</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="filters">
+      <h2 class="filters-label">Filter by target area</h2>
+      <div class="filter-chips" id="filterChips"></div>
+    </section>
+
+    <section class="results">
+      <p class="results-count" id="resultsCount"></p>
+      <div class="class-grid" id="classGrid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
